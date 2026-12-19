@@ -1,0 +1,10 @@
+# Suman Garrepalli: Writing
+
+> Clean, token-efficient markdown versions of essays on enterprise AI systems, agent reliability, and dual-surface software architecture.
+
+## Essays
+- [One Product, Two Lanes: Designing for Humans and AI Agents](./one-product-two-lanes.md): Why human-first UIs and design-time APIs break down for runtime agents, how the stack is splitting, and the DUAL principles.
+
+## Audit tools
+- [DUAL checklist](./dual-checklist.md): Observable checks, scoring rules, and a report template for auditing any public URL against the DUAL principles.
+- [README](./README.md): How to hand these files to an AI agent, with a copy-paste prompt and an example of good output.
