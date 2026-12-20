@@ -71,24 +71,24 @@ Signs of weak output are general statements without numbers, claims that a site 
 
 The checklist was applied to 16 public pages across 8 domains, using GET requests only and the `tiktoken` `o200k_base` tokenizer. Each principle scores 0 to 2, so the total is out of 8.
 
-| Domain | URL | D | U | A | L | Total (/8) | Markdown outcome | Measured evidence |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AI and Agent Infrastructure | https://parallel.ai/ | 2 | 2 | 2 | 2 | 8 | served | HTML 190,731 tokens, markdown 4,780, 97.5% fewer. `llms.txt` 1,145 tokens. Markdown 404 is 114 bytes |
-| AI and Agent Infrastructure | https://www.anthropic.com/ | 0 | 1 | 1 | 1 | 3 | ignored | HTML 65,639 tokens, visible text 389, a ratio of 168.7. No `llms.txt` on the site or apex |
-| Developer Platforms | https://github.com/pricing | 0 | 2 | 2 | 1 | 5 | refused (406) | Markdown request gets 406 with an empty body. HTML to text ratio 95.0. `llms.txt` 6,220 tokens, and `llms-full.txt` is the same file |
-| Developer Platforms | https://docs.stripe.com/ | 2 | 1 | 2 | 1 | 6 | served | HTML 437,253 tokens, markdown 666, 99.8% fewer. `llms.txt` 21,207 tokens, above the 8,000 token limit for L=2 |
-| Retail and E-Commerce | https://www.amazon.com/ | 0 | 1 | 0 | 0 | 1 | blocked (202) | Home page returns 202 with an empty body. Missing route returns a 404 HTML page of 2,296 bytes |
-| Retail and E-Commerce | https://www.walmart.com/ | 0 | 1 | 1 | 0 | 2 | ignored | HTML 134,495 tokens, visible text 737, a ratio of 182.5. No `llms.txt` |
-| Banking and Finance | https://www.bankofamerica.com/ | 0 | 1 | 1 | 0 | 2 | ignored | HTML 107,614 tokens, visible text 796, a ratio of 135.2. No `llms.txt` |
-| Banking and Finance | https://www.chase.com/ | 0 | 1 | 1 | 1 | 3 | ignored | HTML 115,355 tokens, visible text 1,139, a ratio of 101.3. No `llms.txt`, sitemap only |
-| Travel and Hospitality | https://www.airbnb.com/ | 0 | 1 | 1 | 0 | 2 | ignored | JavaScript shell with 397 characters of visible text in 216,764 tokens of HTML. No `llms.txt` |
-| Travel and Hospitality | https://www.expedia.com/ | 0 | 0 | 1 | 1 | 2 | blocked (429) | Home page returns a 429 bot challenge. `llms.txt` is still served, 1,437 tokens |
-| SaaS and Productivity | https://www.notion.so/ | 0 | 0 | 1 | 2 | 3 | ignored | Redirects to www.notion.com. HTML to text ratio 179.1. `llms.txt` 1,563 tokens. Missing route returns 401 |
-| SaaS and Productivity | https://linear.app/ | 2 | 0 | 2 | 2 | 6 | served | HTML 369,330 tokens, markdown 688, 99.8% fewer. Markdown names the MCP server. Missing route returns 200 |
-| News and Knowledge | https://en.wikipedia.org/wiki/Software_agent | 1 | 0 | 1 | 1 | 3 | ignored | HTML 60,044 tokens, visible text 4,809, a ratio of 12.5. No `llms.txt`. Missing route returned 429 during the run |
-| News and Knowledge | https://www.nytimes.com/ | 0 | 1 | 0 | 0 | 1 | blocked (403) | Home page returns 403 with 771 bytes. Missing route returns a 404 HTML page. No `llms.txt` |
-| Healthcare | https://www.mayoclinic.org/ | 0 | 0 | 0 | 0 | 0 | blocked (403) | Home page and every discovery path return 403 Access Denied |
-| Healthcare | https://www.cvs.com/ | 0 | 0 | 1 | 2 | 3 | blocked (403) | Home page returns 403 Access Denied. `llms.txt` is still served, 1,363 tokens, listing 60 URLs |
+| Domain | Site and measured evidence | D | U | A | L | Total | Markdown |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | --- |
+| AI and Agent Infrastructure | **[parallel.ai](https://parallel.ai/)**<br>HTML 190,731 tokens, markdown 4,780 (97.5% fewer). `llms.txt` 1,145 tokens. Markdown 404 is 114 bytes. | 2 | 2 | 2 | 2 | **8/8** | served |
+| AI and Agent Infrastructure | **[anthropic.com](https://www.anthropic.com/)**<br>HTML 65,639 tokens, visible text 389 (168.7x). No `llms.txt` on the site or apex. | 0 | 1 | 1 | 1 | **3/8** | ignored |
+| Developer Platforms | **[github.com/pricing](https://github.com/pricing)**<br>Markdown request returns 406 with an empty body. HTML to text ratio 95.0x. `llms.txt` 6,220 tokens (`llms-full.txt` is identical). | 0 | 2 | 2 | 1 | **5/8** | refused (406) |
+| Developer Platforms | **[docs.stripe.com](https://docs.stripe.com/)**<br>HTML 437,253 tokens, markdown 666 (99.8% fewer). `llms.txt` 21,207 tokens, above the 8,000 token cap for L=2. | 2 | 1 | 2 | 1 | **6/8** | served |
+| Retail and E-Commerce | **[amazon.com](https://www.amazon.com/)**<br>Home page returns 202 with an empty body. Missing route returns a 404 HTML page (2,296 bytes). | 0 | 1 | 0 | 0 | **1/8** | blocked (202) |
+| Retail and E-Commerce | **[walmart.com](https://www.walmart.com/)**<br>HTML 134,495 tokens, visible text 737 (182.5x). No `llms.txt`. | 0 | 1 | 1 | 0 | **2/8** | ignored |
+| Banking and Finance | **[bankofamerica.com](https://www.bankofamerica.com/)**<br>HTML 107,614 tokens, visible text 796 (135.2x). No `llms.txt`. | 0 | 1 | 1 | 0 | **2/8** | ignored |
+| Banking and Finance | **[chase.com](https://www.chase.com/)**<br>HTML 115,355 tokens, visible text 1,139 (101.3x). No `llms.txt`, sitemap only. | 0 | 1 | 1 | 1 | **3/8** | ignored |
+| Travel and Hospitality | **[airbnb.com](https://www.airbnb.com/)**<br>JavaScript shell with 397 characters of visible text in 216,764 tokens of HTML. No `llms.txt`. | 0 | 1 | 1 | 0 | **2/8** | ignored |
+| Travel and Hospitality | **[expedia.com](https://www.expedia.com/)**<br>Home page returns a 429 bot challenge. `llms.txt` is still served (1,437 tokens). | 0 | 0 | 1 | 1 | **2/8** | blocked (429) |
+| SaaS and Productivity | **[notion.so](https://www.notion.so/)**<br>Redirects to www.notion.com. HTML to text ratio 179.1x. `llms.txt` 1,563 tokens. Missing route returns 401. | 0 | 0 | 1 | 2 | **3/8** | ignored |
+| SaaS and Productivity | **[linear.app](https://linear.app/)**<br>HTML 369,330 tokens, markdown 688 (99.8% fewer). Markdown names the MCP server. Missing route returns 200. | 2 | 0 | 2 | 2 | **6/8** | served |
+| News and Knowledge | **[wikipedia.org (Software agent)](https://en.wikipedia.org/wiki/Software_agent)**<br>HTML 60,044 tokens, visible text 4,809 (12.5x). No `llms.txt`. Missing route returned 429 during the run. | 1 | 0 | 1 | 1 | **3/8** | ignored |
+| News and Knowledge | **[nytimes.com](https://www.nytimes.com/)**<br>Home page returns 403 (771 bytes). Missing route returns a 404 HTML page. No `llms.txt`. | 0 | 1 | 0 | 0 | **1/8** | blocked (403) |
+| Healthcare | **[mayoclinic.org](https://www.mayoclinic.org/)**<br>Home page and every discovery path return 403 Access Denied. | 0 | 0 | 0 | 0 | **0/8** | blocked (403) |
+| Healthcare | **[cvs.com](https://www.cvs.com/)**<br>Home page returns 403 Access Denied. `llms.txt` is still served (1,363 tokens, 60 URLs). | 0 | 0 | 1 | 2 | **3/8** | blocked (403) |
 
 The spread is wide. Parallel scored 8 of 8, and the developer docs at Stripe and the Linear home page scored 6, because all three serve markdown that cuts tokens by 97% or more. Consumer retail, banking, travel, and healthcare pages scored 0 to 3. They ignore markdown requests, and their HTML carries 100 to 180 times the tokens of their visible text. Bot protection matters as much as design. Five of the 16 home pages returned no content to a plain GET, with Amazon sending 202 and an empty body, Expedia 429, and The New York Times, Mayo Clinic, and CVS 403. Expedia and CVS still serve `llms.txt`, so a site can publish an agent index while blocking agents from its pages. Results describe one plain HTTP client on one day, and a browser-based agent may see different responses.
 
